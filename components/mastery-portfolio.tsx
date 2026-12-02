@@ -128,8 +128,48 @@ function DoodleArrow() {
 export function MasteryPortfolio() {
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
-  const [view, setView] = useState<"grid" | "orbit" | "carousel">("grid");
+  const [view, setView] = useState<"grid" | "carousel">("grid");
   const [carouselIndex, setCarouselIndex] = useState(0);
+  const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const swiped = useRef(false);
+
+  // In the carousel the visible project is also the open one, so its details
+  // and live link are always shown, whichever way the visitor navigates.
+  const goTo = (next: number) => {
+    const index = (next + work.length) % work.length;
+    setCarouselIndex(index);
+    setOpen(index);
+  };
+  const carouselHandlers =
+    view === "carousel"
+      ? {
+          onPointerDown: (event: React.PointerEvent) => {
+            swiped.current = false;
+            swipe.current = { x: event.clientX, y: event.clientY, moved: false };
+          },
+          onPointerUp: (event: React.PointerEvent) => {
+            const start = swipe.current;
+            swipe.current = null;
+            if (!start) return;
+            const dx = event.clientX - start.x;
+            const dy = event.clientY - start.y;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              swiped.current = true;
+              goTo(carouselIndex + (dx < 0 ? 1 : -1));
+            }
+          },
+          onPointerCancel: () => {
+            swipe.current = null;
+          },
+          onKeyDown: (event: React.KeyboardEvent) => {
+            if (event.key === "ArrowRight") goTo(carouselIndex + 1);
+            else if (event.key === "ArrowLeft") goTo(carouselIndex - 1);
+            else return;
+            event.preventDefault();
+          },
+        }
+      : {};
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -212,10 +252,14 @@ export function MasteryPortfolio() {
       element.style.setProperty("--reveal-order", String(index % 5));
     });
 
+    // Reveal once: re-hiding content as it leaves the viewport made sections
+    // flash blank when jumping between them via the nav.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in-view");
+          observer.unobserve(entry.target);
         });
       },
       { rootMargin: "-8% 0px -8%", threshold: 0.08 },
@@ -280,7 +324,7 @@ export function MasteryPortfolio() {
             THE PROBLEM <DoodleArrow />
           </div>
           <div className="mastery-statement">
-            <p>CHINONSO DANIELS / LAGOS, NG</p>
+            <p>CHINONSO DANIELS </p>
             <h1>
               BUILDING SOFTWARE
               <br />
@@ -322,10 +366,13 @@ export function MasteryPortfolio() {
           </h2>
           <div className="work-viewbar" aria-label="Project gallery view">
             <span>VIEW</span>
-            {(["grid", "orbit", "carousel"] as const).map((option) => (
+            {(["grid", "carousel"] as const).map((option) => (
               <button
                 key={option}
-                onClick={() => setView(option)}
+                onClick={() => {
+                  if (option === "carousel") setCarouselIndex(open);
+                  setView(option);
+                }}
                 aria-pressed={view === option}
               >
                 {option}
@@ -333,7 +380,15 @@ export function MasteryPortfolio() {
             ))}
             <i>{String(work.length).padStart(2, "0")} PROJECTS</i>
           </div>
-          <div className={`work-list work-view-${view}`}>
+          <div
+            className={`work-list work-view-${view}`}
+            {...carouselHandlers}
+            {...(view === "carousel" && {
+              role: "region",
+              "aria-roledescription": "carousel",
+              "aria-label": "Selected projects. Swipe or use arrow keys.",
+            })}
+          >
             {work.map((item, index) => (
               <article
                 key={item.name}
@@ -341,6 +396,10 @@ export function MasteryPortfolio() {
               >
                 <button
                   onClick={() => {
+                    if (swiped.current) {
+                      swiped.current = false;
+                      return;
+                    }
                     setOpen(index);
                     if (view === "carousel") setCarouselIndex(index);
                   }}
@@ -365,7 +424,6 @@ export function MasteryPortfolio() {
                 </button>
                 {open === index && (
                   <div className="work-detail">
-                    <p>{item.result}</p>
                     <span>{item.detail}</span>
                     <a
                       className="project-live"
@@ -383,23 +441,17 @@ export function MasteryPortfolio() {
           {view === "carousel" && (
             <div className="carousel-nav">
               <button
-                onClick={() =>
-                  setCarouselIndex(
-                    (index) => (index - 1 + work.length) % work.length,
-                  )
-                }
+                onClick={() => goTo(carouselIndex - 1)}
                 aria-label="Previous project"
               >
                 ←
               </button>
-              <span>
+              <span aria-live="polite">
                 {String(carouselIndex + 1).padStart(2, "0")} /{" "}
                 {String(work.length).padStart(2, "0")}
               </span>
               <button
-                onClick={() =>
-                  setCarouselIndex((index) => (index + 1) % work.length)
-                }
+                onClick={() => goTo(carouselIndex + 1)}
                 aria-label="Next project"
               >
                 →
@@ -538,7 +590,7 @@ export function MasteryPortfolio() {
             </a>
             <p>Build what people can depend on.</p>
 
-            <small>© 2026 CHINONSO DANIELS / LAGOS, NG</small>
+            <small>© 2026 CHINONSO DANIELS </small>
           </footer>
         </section>
       </main>

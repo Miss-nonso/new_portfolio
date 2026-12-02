@@ -58,7 +58,10 @@ export function SkillOrbit() {
   const field = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
 
+  // The tilt is a mouse-only flourish: on touch, pointer events fire while
+  // scrolling and would leave cards tilted or "stuck" in their hover state.
   const move = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     field.current?.style.setProperty(
       "--field-x",
@@ -100,19 +103,19 @@ export function SkillOrbit() {
           <article
             className={`skill-segment ${active === index ? "is-active" : ""}`}
             key={group.name}
-            onPointerEnter={() => setActive(index)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setActive(index);
+            }}
             onPointerLeave={() => setActive(null)}
-            onFocus={() => setActive(index)}
-            onBlur={() => setActive(null)}
             style={{ "--segment": index } as React.CSSProperties}
           >
             <span className="segment-number">0{index + 1}</span>
             <h3>{group.name}</h3>
-            <div>
+            <div role="list">
               {group.items.map((item) => (
-                <button type="button" key={item}>
+                <span className="skill-pill" role="listitem" key={item}>
                   {item}
-                </button>
+                </span>
               ))}
             </div>
           </article>
