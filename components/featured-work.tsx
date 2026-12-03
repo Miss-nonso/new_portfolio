@@ -42,7 +42,8 @@ const projects: Project[] = [
       "Chaos-tested: CI kills real processes and every run still succeeds.",
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "React Flow"],
-    live: "",
+    live: "https://quorum-woad-one.vercel.app/",
+    liveNote: "No sign-in. Crash a worker and watch it recover.",
     links: [{ label: "Code", href: "https://github.com/Miss-nonso/Quorum" }],
     preview: "pipeline",
     image: "/work/quorum.jpg",
@@ -77,11 +78,16 @@ const projects: Project[] = [
       "Row-level security keeps each tenant's data apart, even from admins.",
     ],
     stack: ["Next.js", "FastAPI", "TimescaleDB", "Redis"],
-    live: "",
+    live: "https://markup-ventures.vercel.app/",
+    liveNote:
+      "One-click demo account. The first sign-in can take a minute while the server wakes.",
     links: [
       { label: "Code", href: "https://github.com/Miss-nonso/markup-ventures" },
     ],
     preview: "chart",
+    image: "/work/markup.jpg",
+    imageAlt:
+      "Markup Ventures dashboard: live readings for rotational speed, flow rate and operating hours, and a 24-hour fleet telemetry chart flagging critical temperature and vibration.",
   },
 ];
 
