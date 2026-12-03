@@ -2,116 +2,120 @@
 
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import { PlaygroundGames } from "@/components/playground-games";
+import { Decisions } from "@/components/decisions";
+import { FeaturedWork } from "@/components/featured-work";
 import { ScrollFootprints } from "@/components/scroll-footprints";
 import { SkillOrbit } from "@/components/skill-orbit";
 
-const work = [
+type GalleryProject = {
+  name: string;
+  type: string;
+  kind: "Side project" | "Earlier work";
+  result: string;
+  detail: string;
+  href: string;
+};
+
+// Personal / repo projects go first. Add new ones here, e.g.
+// { name: "…", type: "…", kind: "Side project", result: "…", detail: "…", href: "https://…" },
+const sideProjects: GalleryProject[] = [];
+
+const earlierWork: GalleryProject[] = [
   {
-    number: "01",
     name: "Kanban Dashboard",
     type: "WORKFLOW SYSTEM",
-    result:
-      "A focused planning surface where status, priority, and movement stay legible.",
-    detail:
-      "Next.js, React, TypeScript, Tailwind CSS · interaction and state modelling.",
+    kind: "Earlier work",
+    result: "Task board with status and priority.",
+    detail: "Next.js · TypeScript · Tailwind CSS",
     href: "https://purple-kanban.netlify.app/",
   },
   {
-    number: "02",
-    name: "Photosnap",
-    type: "CONTENT PLATFORM",
-    result:
-      "A responsive publishing experience built around hierarchy, pace, and repeatable UI patterns.",
-    detail: "Next.js, React, Tailwind CSS · responsive system design.",
-    href: "https://perfecto-photosnap.netlify.app/",
-  },
-  {
-    number: "03",
     name: "Techember",
     type: "BOOKING FLOW",
-    result:
-      "A ticketing journey that makes each decision explicit before asking for commitment.",
-    detail:
-      "Next.js, React, Tailwind CSS · form flow and conversion-focused UX.",
+    kind: "Earlier work",
+    result: "Multi-step ticket booking with validation.",
+    detail: "Next.js · React · Tailwind CSS",
     href: "https://conference-ticket-generator-rolr.vercel.app/",
   },
   {
-    number: "04",
+    name: "Photosnap",
+    type: "CONTENT PLATFORM",
+    kind: "Earlier work",
+    result: "Responsive photo-sharing marketing site.",
+    detail: "Next.js · React · Tailwind CSS",
+    href: "https://perfecto-photosnap.netlify.app/",
+  },
+  {
     name: "FourDevs",
-    type: "PRODUCT NARRATIVE",
-    result:
-      "A product surface that explains value quickly, then gives the details room to land.",
-    detail:
-      "Next.js, React, Tailwind CSS · information architecture and motion.",
+    type: "PRODUCT SITE",
+    kind: "Earlier work",
+    result: "Product landing page with motion.",
+    detail: "Next.js · React · Tailwind CSS",
     href: "https://professionalll.netlify.app/",
   },
   {
-    number: "05",
-    name: "World Countries",
-    type: "DATA EXPLORER",
-    result:
-      "A browseable data set shaped into a fast, filterable decision interface.",
-    detail:
-      "Next.js, REST Countries API, Tailwind CSS · API state, search, filtering, theming.",
-    href: "https://kodecamp-tau.vercel.app/",
-  },
-  {
-    number: "06",
     name: "WhatsApp Clone",
     type: "INTERFACE STUDY",
-    result:
-      "A desktop conversation interface rebuilt to study information density and interaction detail.",
-    detail:
-      "Next.js, React, Tailwind CSS · component composition and UI fidelity.",
+    kind: "Earlier work",
+    result: "Desktop chat interface rebuilt in detail.",
+    detail: "Next.js · React · Tailwind CSS",
     href: "https://whatsapp-vanilla.vercel.app/",
   },
 ];
 
+const work = [...sideProjects, ...earlierWork].map((project, index) => ({
+  ...project,
+  number: String(index + 1).padStart(2, "0"),
+}));
+
 const careerJourney = [
   {
     number: "01",
-    period: "FOUNDATIONS / FLEXISAF",
-    title: "Learning to make quality visible.",
-    summary:
-      "Built accessible UI and validated multi-step flows so critical journeys stayed usable, reviewable, and easier to support.",
-    impact: "ACCESSIBLE BY DEFAULT",
-    outcome:
-      "Quality moved upstream: fewer exclusions, fewer avoidable form failures, clearer handoff.",
-    tags: ["React", "WCAG", "React Hook Form", "Technical demos"],
+    period: "INTERNSHIP / FlexiSAF",
+    dates: "",
+    title: "Frontend Developer Intern",
+    impact: "WCAG-COMPLIANT UI",
+    did: [
+      "Built accessible React components to WCAG standards.",
+      "Built validated multi-step forms with React Hook Form and Yup.",
+    ],
+    tags: ["React", "Tailwind CSS", "React Hook Form"],
   },
   {
     number: "02",
-    period: "CLIENT DELIVERY / MYLLASH",
-    title: "Adapt to the job, not just the stack.",
-    summary:
-      "Delivered client platforms under pressure, modernised legacy JavaScript, and learned PHP in flight when the scope demanded it.",
-    impact: "15% FASTER DELIVERY",
-    outcome:
-      "Reusable patterns made delivery faster without lowering the bar on what shipped.",
-    tags: ["React", "PHP", "REST APIs", "Client delivery"],
+    period: "CONTRACT / Myllash",
+    dates: "",
+    title: "Frontend Developer",
+    impact: "LEGACY JS → REACT",
+    did: [
+      "Shipped client sites and landing pages wired to REST APIs.",
+      "Moved legacy JavaScript to modern React.",
+    ],
+    tags: ["React", "JavaScript", "PHP", "REST APIs"],
   },
   {
     number: "03",
-    period: "FOUNDING TEAM / YOUREKAA",
-    title: "Own the frontend from question to release.",
-    summary:
-      "Owned the frontend from research to production: clarified journeys, shaped the UI architecture, shipped, measured, and improved.",
-    impact: "40% MORE ENGAGEMENT",
-    outcome:
-      "Lighthouse reached 92 and initial load fell 25%, giving the product more room to convert.",
-    tags: ["Next.js", "Research", "UI architecture", "Deployment"],
+    period: "FOUNDING TEAM / Yourekaa",
+    dates: "",
+    title: "Founding Frontend Developer",
+    impact: "LIGHTHOUSE 92 · −25% LOAD TIME",
+    did: [
+      "Architected the Next.js front end and a shared component library.",
+      "Tuned assets, scripts, LCP and INP for a faster first load.",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
     number: "04",
-    period: "NOW / POWERLABS",
-    title: "Make operational complexity workable.",
-    summary:
-      "Delivered energy trading, fleet monitoring, support, and multi-tenant workflows where reliability shapes daily decisions.",
-    impact: "98.61% LESS WAITING",
-    outcome:
-      "Reduced data-layer load time and made operational insight faster to reach when it mattered.",
-    tags: ["FastAPI", "PostgreSQL", "IoT", "Multi-tenant SaaS"],
+    period: "NOW / Powerlabs",
+    dates: "SEP 2025 – PRESENT",
+    title: "Software Engineer",
+    impact: "98.61% FASTER DATA LOADS",
+    did: [
+      "Built Sentinel and led the Energy Trading module.",
+      "Extended the multi-tenant Admin Dashboard and Customer Support.",
+    ],
+    tags: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
   },
 ];
 
@@ -145,7 +149,11 @@ export function MasteryPortfolio() {
       ? {
           onPointerDown: (event: React.PointerEvent) => {
             swiped.current = false;
-            swipe.current = { x: event.clientX, y: event.clientY, moved: false };
+            swipe.current = {
+              x: event.clientX,
+              y: event.clientY,
+              moved: false,
+            };
           },
           onPointerUp: (event: React.PointerEvent) => {
             const start = swipe.current;
@@ -240,7 +248,8 @@ export function MasteryPortfolio() {
           ".skill-orbit-heading > *",
           ".skill-segment",
           ".fusion-project",
-          ".dream-stop",
+          ".case-study",
+          ".exp-row",
           ".game",
           ".mastery-contact > *",
         ].join(","),
@@ -262,7 +271,7 @@ export function MasteryPortfolio() {
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: "-8% 0px -8%", threshold: 0.08 },
+      { threshold: 0.08 },
     );
     candidates.forEach((element) => observer.observe(element));
 
@@ -293,6 +302,7 @@ export function MasteryPortfolio() {
         <nav>
           <a href="#skills">Skills</a>
           <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -334,10 +344,12 @@ export function MasteryPortfolio() {
             </h1>
           </div>
           <div className="hero-foot">
-            <p>
-              I take complicated product requirements and turn them into
-              software people can pick up, trust, and use.
-            </p>
+            <ul className="hero-focus" aria-label="What I work on">
+              <li>SaaS platforms</li>
+              <li>Analytics dashboards</li>
+              <li>Real-time monitoring</li>
+              <li>Business websites</li>
+            </ul>
             {/* <div className="hero-actions">
               <a className="hero-work-link" href="#work">
                 See selected work <span>↓</span>
@@ -356,14 +368,16 @@ export function MasteryPortfolio() {
         </section>
         <SkillOrbit />
         <section className="mastery-work fusion-work" id="work">
-          <div className="section-label">
-            SELECTED WORK / PROBLEMS MADE USEFUL
-          </div>
+          <div className="section-label">02 / WORK</div>
           <h2>
-            Built to make
+            What &nbsp; I&rsquo;ve
             <br />
-            <em>work move.</em>
+            <em>built.</em>
           </h2>
+          <FeaturedWork />
+          <div className="gallery-heading">
+            <h3>{sideProjects.length ? "More work" : "Earlier work"}</h3>
+          </div>
           <div className="work-viewbar" aria-label="Project gallery view">
             <span>VIEW</span>
             {(["grid", "carousel"] as const).map((option) => (
@@ -416,7 +430,9 @@ export function MasteryPortfolio() {
                     <i />
                   </div>
                   <span>
-                    {item.number} / {item.type}
+                    {item.number} /{" "}
+                    {item.kind === "Earlier work" ? "EARLIER · " : ""}
+                    {item.type}
                   </span>
                   <strong>{item.name}</strong>
                   <small>{item.result}</small>
@@ -459,103 +475,56 @@ export function MasteryPortfolio() {
             </div>
           )}
           <a className="work-cta" href="#contact">
-            Have a problem with stakes? Let’s talk. <DoodleArrow />
+            Got something to build? Let’s talk. <DoodleArrow />
           </a>
         </section>
-        <section className="mastery-proof" id="proof">
+        <section className="mastery-proof" id="experience">
           <div className="proof-title">
-            <span>03 / WHAT I BUILD FOR</span>
+            <span>03 / EXPERIENCE</span>
             <h2>
-              Systems that
+              Where I&rsquo;ve
               <br />
-              stay useful
-              <br />
-              <em>after I leave.</em>
+              <em>worked.</em>
             </h2>
           </div>
-          <p className="journey-intro">
-            A client should be able to change a rule, add a team, or make a
-            decision without reopening the whole product. I build for that kind
-            of independence.
-          </p>
-          <div
-            className="career-dreamline"
-            aria-label="Professional experience journey"
-          >
-            <div className="dream-route" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
-              <b>&lt;/&gt;</b>
-              <strong>01</strong>
-              <em>API</em>
-            </div>
-            {careerJourney.map((stop, index) => (
-              <article
-                className={`dream-stop dream-stop-${index + 1}`}
-                key={stop.number}
-              >
-                <div className="dream-stop-number" aria-hidden="true">
-                  {stop.number}
-                </div>
-                <div className="dream-stop-copy">
-                  <div className="company-lockup">
-                    <b>{stop.period.split(" / ")[1]}</b>
-                    <span>{stop.period.split(" / ")[0]}</span>
+          <ol className="exp-list">
+            {[...careerJourney].reverse().map((stop) => {
+              const [kind, company] = stop.period.split(" / ");
+              return (
+                <li className="exp-row" key={stop.number}>
+                  <div className="exp-when">
+                    <b>{company}</b>
+                    {stop.dates && <span>{stop.dates}</span>}
                   </div>
-                  <h3>{stop.title}</h3>
-                  <p>{stop.summary}</p>
-                  <p className="dream-outcome">
-                    <b>BUSINESS IMPACT</b>
-                    <span>
-                      <strong>{stop.impact}</strong>
-                      {stop.outcome}
-                    </span>
-                  </p>
-                  <div
-                    className="journey-tags"
-                    aria-label="Tools and focus areas"
-                  >
-                    {stop.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
-                  </div>
-                  <div className="dream-glyph" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <b>
-                      {index === 0
-                        ? "a11y"
-                        : index === 1
-                          ? "php"
-                          : index === 2
-                            ? "ship"
-                            : "sync"}
-                    </b>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="operating-principles">
-            <span>THE STANDARD</span>
-            <ul>
-              <li>Consequences before frameworks.</li>
-              <li>Simplicity that survives change.</li>
-              <li>
-                Permissions, failure, and performance are product decisions.
-              </li>
-              <li>Documentation is part of delivery.</li>
-            </ul>
-          </div>
+                  <article className="nda-card exp-card">
+                    <div className="nda-card-head">
+                      <span className="case-context">
+                        {kind.toLowerCase()}
+                      </span>
+                      <b>{stop.impact}</b>
+                    </div>
+                    <h3>{stop.title}</h3>
+                    <ul>
+                      {stop.did.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <div className="case-stack" role="list" aria-label="Tools">
+                      {stop.tags.map((tag) => (
+                        <span role="listitem" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         </section>
-        <PlaygroundGames />
+        <Decisions />
         <section className="mastery-contact" id="contact">
-          <span>04 / LET’S TALK</span>
+          <span>05 / LET’S TALK</span>
           <h2>
             When it has
             <br />
@@ -563,11 +532,8 @@ export function MasteryPortfolio() {
             <br />
             bring me in.
           </h2>
-          <p className="contact-intent">
-            Products need engineers who can think, decide, and deliver...
-          </p>
           <a href="mailto:chinonsodaniels2020@gmail.com">
-            Start the Conversation. <DoodleArrow />
+            Email me <DoodleArrow />
           </a>
           <div>
             <a href="https://github.com/Miss-nonso">GitHub</a>
@@ -576,7 +542,7 @@ export function MasteryPortfolio() {
               Download CV
             </a>
             <a href="mailto:chinonsodaniels2020@gmail.com">
-              Book a conversation
+              chinonsodaniels2020@gmail.com
             </a>
           </div>
           <footer className="mastery-footer">
@@ -588,8 +554,6 @@ export function MasteryPortfolio() {
               CD
               <DoodleArrow />
             </a>
-            <p>Build what people can depend on.</p>
-
             <small>© 2026 CHINONSO DANIELS </small>
           </footer>
         </section>
