@@ -32,9 +32,7 @@ export function Contact() {
             narration={sections.contact.lede}
             pace="exhale"
           >
-            <p className="eyebrow">
-              {sections.contact.eyebrow}
-            </p>
+            <p className="eyebrow">{sections.contact.eyebrow}</p>
             <h2 className="headline mt-5 max-w-[14ch]">
               {sections.contact.title}
             </h2>
@@ -142,7 +140,7 @@ export function Footer() {
             Email
           </a>
           <span className="font-display text-sm font-semibold tracking-tight text-[var(--ink-soft)] italic normal-case">
-            Lagos → Everywhere.
+            Everywhere.
           </span>
         </div>
       </div>

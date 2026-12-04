@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, Instrument_Sans, Lora } from "next/font/google";
 import { profile } from "@/lib/content";
-import "./current.css";
-import "./reboot.css";
-import "./gallery-modes.css";
-import "./hero-motion.css";
-import "./audacious-palette.css";
-import "./autonomous-motion.css";
-import "./palette-revision.css";
-import "./functional-palette.css";
-import "./mobile-polish.css";
-import "./portfolio-tablet.css";
-import "./doodle-arrow.css";
-import "./hero-copy-layout.css";
-import "./game-layout.css";
-import "./experience-approach.css";
-import "./copy-upgrade.css";
-import "./scroll-choreography.css";
-import "./scroll-cinema.css";
+import "./mastery.css";
+
+// Self-hosted at build time by next/font. The variable names match the ones
+// mastery.css was written against (--font-plex, --font-lora, --font-instrument).
+const plex = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-plex",
+});
+const lora = Lora({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-lora",
+});
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -75,7 +77,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className="h-full antialiased"
+      className={`${plex.variable} ${lora.variable} ${instrument.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
