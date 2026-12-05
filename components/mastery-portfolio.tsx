@@ -2,7 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { setLenis } from "@/lib/lenis";
+import { BackToTop } from "@/components/back-to-top";
 import { ServicesList, Tape, TapeCrossing } from "@/components/caution-tape";
+import { CodeMark } from "@/components/code-mark";
 import { Decisions } from "@/components/decisions";
 import { EarlierWork } from "@/components/earlier-work";
 import { Experience } from "@/components/experience";
@@ -33,6 +36,7 @@ export function MasteryPortfolio() {
       wheelMultiplier: 0.92,
       anchors: true,
     });
+    setLenis(lenis);
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -42,6 +46,7 @@ export function MasteryPortfolio() {
 
     return () => {
       window.cancelAnimationFrame(frame);
+      setLenis(null);
       lenis.destroy();
     };
   }, []);
@@ -130,6 +135,7 @@ export function MasteryPortfolio() {
   return (
     <div className="mastery" ref={root}>
       <ScrollFootprints />
+      <BackToTop />
       <a className="mastery-skip" href="#work">
         Skip to work
       </a>
@@ -139,8 +145,7 @@ export function MasteryPortfolio() {
           className="mastery-mark"
           aria-label="Chinonso Daniels home"
         >
-          CD
-          <DoodleArrow />
+          <CodeMark />
         </a>
         <p>CHINONSO DANIELS / SOFTWARE ENGINEER</p>
         <nav>
@@ -292,8 +297,7 @@ export function MasteryPortfolio() {
               href="#top"
               aria-label="Back to top"
             >
-              CD
-              <DoodleArrow />
+              <CodeMark />
             </a>
             <small>© 2026 CHINONSO DANIELS </small>
           </footer>

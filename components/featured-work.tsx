@@ -4,6 +4,8 @@
 // Keep copy short: a one-line hook, two bullets, the stack. Facts come from
 // each project's README and the CV.
 
+import { NdaFiles, type NdaWork } from "@/components/nda-files";
+
 type Link = { label: string; href: string };
 
 type Project = {
@@ -22,14 +24,6 @@ type Project = {
   imageAlt?: string;
 };
 
-type NdaWork = {
-  name: string;
-  context: string;
-  summary: string;
-  impact?: string;
-  did: string[];
-  stack: string[];
-};
 
 const projects: Project[] = [
   {
@@ -191,6 +185,9 @@ export function FeaturedWork() {
                   aria-label={`Open the ${project.name} live demo`}
                 >
                   {visual}
+                  <span className="case-exhibit" aria-hidden="true">
+                    Exhibit {String.fromCharCode(65 + index)}
+                  </span>
                   <span className="case-live-tag" aria-hidden="true">
                     <i /> Live demo
                   </span>
@@ -256,31 +253,7 @@ export function FeaturedWork() {
           The code and screens are confidential, so here is what I did and how.
         </p>
       </div>
-      <div className="nda-grid">
-        {ndaWork.map((item) => (
-          <article className="nda-card" key={item.name}>
-            <div className="nda-card-head">
-              <span className="case-context">{item.context}</span>
-              {item.impact && <b>{item.impact}</b>}
-            </div>
-            <h3>{item.name}</h3>
-            <p>{item.summary}</p>
-            <h4>What I did</h4>
-            <ul>
-              {item.did.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-            <div className="case-stack" role="list" aria-label="Tools">
-              {item.stack.map((tool) => (
-                <span role="listitem" key={tool}>
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+      <NdaFiles items={ndaWork} />
     </>
   );
 }

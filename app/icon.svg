@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- </> in the site's colours: gold brackets, coral slash, on the hero's dark brown. -->
+  <rect width="64" height="64" rx="15" fill="#241917"/>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#f0c35a" stroke-opacity=".22" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5">
+    <path d="M22 19 9.5 32 22 45" stroke="#f0c35a"/>
+    <path d="M42 19 54.5 32 42 45" stroke="#f0c35a"/>
+    <path d="M36.5 14.5 27.5 49.5" stroke="#ef6848"/>
+  </g>
+</svg>

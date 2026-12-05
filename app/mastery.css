@@ -4208,3 +4208,373 @@ html {
     animation: none;
   }
 }
+
+/* ---------- Site mark: the </> tile (matches the favicon) ---------- */
+.mastery-mark,
+.mastery-footer-mark {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.code-mark {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  overflow: visible;
+}
+
+.mastery-footer-mark .code-mark {
+  width: clamp(2.6rem, 4vw, 3.4rem);
+  height: clamp(2.6rem, 4vw, 3.4rem);
+}
+
+.code-mark path {
+  transition: translate .25s cubic-bezier(.16, 1, .3, 1), rotate .25s cubic-bezier(.16, 1, .3, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+a:hover > .code-mark .code-mark-left,
+a:focus-visible > .code-mark .code-mark-left {
+  translate: -3px 0;
+}
+
+a:hover > .code-mark .code-mark-right,
+a:focus-visible > .code-mark .code-mark-right {
+  translate: 3px 0;
+}
+
+a:hover > .code-mark .code-mark-slash,
+a:focus-visible > .code-mark .code-mark-slash {
+  rotate: 12deg;
+}
+
+@media (max-width: 760px) {
+  .mastery-nav .code-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+/* ---------- Back to top: the scroll trail leads to it ---------- */
+.back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  /* Gold with a dark rim and a cream halo: stands out on dark and light sections alike. */
+  background: #f0c35a;
+  color: #241917;
+  box-shadow: 0 0 0 2px #241917, 0 0 0 4px #fff8e9, 0 12px 26px #00000059;
+  opacity: 0;
+  translate: 0 1rem;
+  scale: .8;
+  pointer-events: none;
+  transition: opacity .3s, translate .35s cubic-bezier(.16, 1, .3, 1), scale .35s cubic-bezier(.16, 1, .3, 1), background-color .2s;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: #ffd57a;
+  translate: 0 -3px;
+}
+
+.back-to-top:active {
+  scale: .94;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid #ef6848;
+  outline-offset: 6px;
+}
+
+.back-to-top svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.back-to-top-ring {
+  rotate: -90deg;
+}
+
+.back-to-top-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.back-to-top-ring circle:first-child {
+  stroke: #24191726;
+}
+
+.back-to-top-ring circle:last-child {
+  stroke: #c8432a;
+  stroke-linecap: round;
+}
+
+.back-to-top-arrow {
+  inset: 29% !important;
+  width: 42% !important;
+  height: 42% !important;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.back-to-top:hover .back-to-top-arrow {
+  translate: 0 -2px;
+}
+
+/* The footprints now walk up to the button instead of sitting under it. */
+.scroll-footprints {
+  bottom: 5.2rem !important;
+}
+
+@media (max-width: 760px) {
+  .back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* ---------- Personal projects: an "Exhibit" strip of tape across the corner ---------- */
+.case-exhibit {
+  position: absolute;
+  z-index: 2;
+  top: 1.35rem;
+  right: -2.6rem;
+  width: 11rem;
+  padding: .45rem 0;
+  rotate: 38deg;
+  background:
+    repeating-linear-gradient(-45deg, #241917 0 .4rem, transparent .4rem .8rem) top / 100% .25rem no-repeat,
+    repeating-linear-gradient(-45deg, #241917 0 .4rem, transparent .4rem .8rem) bottom / 100% .25rem no-repeat,
+    #f0c35a;
+  color: #241917;
+  box-shadow: 0 6px 14px #00000059;
+  font: 700 11px/1 var(--font-plex), monospace;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ---------- NDA work as case files ---------- */
+.nda-grid {
+  row-gap: 2.6rem;
+  padding-top: 1.4rem;
+}
+
+.nda-card {
+  position: relative;
+  overflow: visible;
+  border-top-left-radius: 0;
+  transition: translate .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s;
+}
+
+.nda-card:hover {
+  translate: 0 -3px;
+  box-shadow: 0 16px 34px #2f252324;
+}
+
+/* Folder tab */
+.nda-tab {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  padding: .45rem 1rem .4rem;
+  border: 1px solid #2f252322;
+  border-bottom: 0;
+  border-radius: .7rem .7rem 0 0;
+  background: #fffaf2;
+  color: #8d6151;
+  font: 700 11px/1 var(--font-plex), monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* Ink stamp */
+.nda-stamp {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1.1rem, 2.4vw, 1.6rem);
+  padding: .3rem .6rem;
+  border: 2px solid currentColor;
+  border-radius: .3rem;
+  color: #b84f37;
+  font: 700 13px/1 var(--font-plex), monospace;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  rotate: -10deg;
+  opacity: .32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity .25s, rotate .25s;
+}
+
+.nda-card:hover .nda-stamp {
+  opacity: .5;
+  rotate: -14deg;
+}
+
+/* Redaction strip: black bars that lift to reveal an invitation. */
+.nda-redacted {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 1.6rem;
+  margin-top: 1.1rem;
+  max-width: calc(100% - 9rem);
+  color: #b84f37 !important;
+  text-decoration: none !important;
+  font: 700 12px/1.2 var(--font-plex), monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nda-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.nda-bars i {
+  height: 1rem;
+  background: #2f2523;
+  border-radius: 2px;
+  transform-origin: left;
+  transition: scale .35s cubic-bezier(.16, 1, .3, 1);
+}
+
+.nda-bars i:nth-child(1) { width: 34%; }
+.nda-bars i:nth-child(2) { width: 22%; transition-delay: .04s; }
+.nda-bars i:nth-child(3) { width: 30%; transition-delay: .08s; }
+
+.nda-reveal {
+  opacity: 0;
+  transition: opacity .25s .1s;
+}
+
+.nda-card:hover .nda-bars i,
+.nda-redacted:focus-visible .nda-bars i {
+  scale: 0 1;
+}
+
+.nda-card:hover .nda-reveal,
+.nda-redacted:focus-visible .nda-reveal {
+  opacity: 1;
+}
+
+/* Touch screens can't hover: show the invitation beside shorter bars. */
+@media (hover: none) {
+  .nda-redacted {
+    gap: .6rem;
+  }
+
+  .nda-bars {
+    position: static;
+    flex: none;
+  }
+
+  .nda-bars i:nth-child(1) { width: 2.2rem; }
+  .nda-bars i:nth-child(2) { width: 1.2rem; }
+  .nda-bars i:nth-child(3) { display: none; }
+
+  .nda-reveal {
+    opacity: 1;
+  }
+}
+
+/* View more: phones only */
+.nda-more {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nda-grid:not(.is-open) .nda-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .nda-grid.is-open .nda-card:nth-child(n + 3) {
+    animation: nda-in .45s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .nda-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 1.25rem;
+    border: 1.5px dashed #2f252359;
+    border-radius: .9rem;
+    background: #fffaf2;
+    color: #2f2523;
+    font: 700 12px/1 var(--font-plex), monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .nda-more:focus-visible {
+    outline: 2px solid #b84f37;
+    outline-offset: 3px;
+  }
+
+  .nda-redacted {
+    max-width: none;
+  }
+
+  /* No room beside the strip on phones: stamp the folder edge instead. */
+  .nda-stamp {
+    top: auto;
+    bottom: calc(100% + .35rem);
+    right: .25rem;
+    font-size: 11px;
+    rotate: -6deg;
+    opacity: .5;
+  }
+}
+
+@keyframes nda-in {
+  from {
+    opacity: 0;
+    translate: 0 .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .code-mark path,
+  .nda-card,
+  .nda-stamp,
+  .nda-bars i,
+  .nda-reveal {
+    transition: none;
+  }
+
+  .nda-grid.is-open .nda-card:nth-child(n + 3) {
+    animation: none;
+  }
+}
