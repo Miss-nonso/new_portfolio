@@ -19,7 +19,7 @@ export const profile = {
   hero: {
     status: "Available · Software Engineer · Fullstack & Frontend",
     headline: "I build enterprise software that behaves like a promise kept.",
-    lede: "I'm Chinonso Daniels — a software engineer building production systems across the full stack. From IoT monitoring dashboards to multi-tenant SaaS, I turn Figma files, product requirements, and hardware signals into interfaces people trust with the work that matters.",
+    lede: "I'm Chinonso Daniels - a software engineer building production systems across the full stack. From IoT monitoring dashboards to multi-tenant SaaS, I turn Figma files, product requirements, and hardware signals into interfaces people trust with the work that matters.",
     primaryCta: { label: "See selected work", href: "#work" },
     secondaryCta: { label: "Download resume", href: "#" },
     tertiaryCta: {

@@ -45,7 +45,7 @@ Remote
 TECHNICAL SKILLS
 Frontend: TypeScript, JavaScript (ES6+), React, Next.js, HTML/CSS, Tailwind CSS, Bootstrap, MobX, Recharts, Chart.js.
 Backend and data: FastAPI, Python, Node.js, REST APIs, Firebase Auth, MongoDB, PostgreSQL.
-Practices: Responsive and accessible UI (WCAG), performance optimization, component architecture, Figma-to-code, technical architecture and documentation, Git, Agile, AI-assisted development.
+Practices: Responsive Web Design, Web Accessibility (WCAG), Web Performance Optimization (Core Web Vitals, Lighthouse), Component Libraries and Design Systems, Figma to Code, RESTful API Integration, Role-Based Access Control (RBAC), Multi-Tenant Architecture, Event-Driven Architecture, Real-Time Data Visualization, System Design and Technical Documentation, Git and GitHub, Agile/Scrum, AI-Assisted Development.
 
 EDUCATION AND CERTIFICATIONS
 BSc(ED) in Computer Science — Lagos State University
