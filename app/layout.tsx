@@ -26,10 +26,12 @@ export const metadata: Metadata = {
     template: `%s · ${profile.name}`,
   },
   description: profile.hero.lede,
-  metadataBase: new URL("https://chinonso-daniels-current.toyoski.chatgpt.site"),
+  metadataBase: new URL(profile.links.portfolio),
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${profile.name} — Software Engineer`,
     description: profile.hero.lede,
+    url: profile.links.portfolio,
     type: "website",
     locale: "en_US",
   },

@@ -13,7 +13,7 @@ export const profile = {
   links: {
     github: "https://github.com/Miss-nonso",
     linkedin: "https://linkedin.com/in/nonso-daniels",
-    portfolio: "https://pre-portfolio-ten.vercel.app/",
+    portfolio: "https://nonso-daniels.vercel.app/",
     resume: "#",
   },
   hero: {

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { profile } from "@/lib/content";
 
 export const dynamic = "force-static";
 
@@ -8,5 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
+    sitemap: new URL("sitemap.xml", profile.links.portfolio).toString(),
   };
 }
